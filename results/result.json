@@ -1,0 +1,17 @@
+{
+ "name": "wslb_pencil",
+ "group": "WSL_B",
+ "stage": "S-train",
+ "verdict": "pass",
+ "reason": "converged, above cross entropy on the noisy labels",
+ "metric": "clean test top-1 (36 classes)",
+ "value": 0.884,
+ "chance": 0.7752,
+ "first10_loss": 2.72097,
+ "last10_loss": 0.18363,
+ "gpu_h": 0.019,
+ "gpu": "0",
+ "seed": 777,
+ "date": "2026-12-28 07:34",
+ "notes": "PENCIL (Yi & Wu 2019): learnable label distributions (init 10 x noisy one-hot); 30 % plain CE, then KL(f || softmax(y~)) + 0.1 CE(softmax(y~), noisy) + 0.4 entropy(f), y~ updated by SGD on the per-sample loss (lambda 10), last 10 % fine-tuning on argmax y~; actual label noise 0.391; 4000 steps; seed 777"
+}
